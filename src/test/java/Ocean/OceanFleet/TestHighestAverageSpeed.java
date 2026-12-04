@@ -1,13 +1,20 @@
 package Ocean.OceanFleet;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestHighestAverageSpeed {
+
+    @BeforeEach
+    public void setUp() {
+        VesselUtil.vessels.clear();
+    }
 
     @Test
     public void testAverageSpeed(){
@@ -25,5 +32,11 @@ public class TestHighestAverageSpeed {
 
         assertEquals(list,highestAverageSpeed.highestAverageSpeed());
 
+    }
+
+    @Test
+    public void testAverageSpeedWhenEmpty(){
+        HighestAverageSpeed highestAverageSpeed = new HighestAverageSpeed();
+        assertTrue(highestAverageSpeed.highestAverageSpeed().isEmpty());
     }
 }

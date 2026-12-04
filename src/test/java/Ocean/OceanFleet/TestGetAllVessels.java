@@ -1,14 +1,21 @@
 package Ocean.OceanFleet;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class TestGetAllVessels {
+
+    @BeforeEach
+    public void setUp() {
+        VesselUtil.vessels.clear();
+    }
 
     @Test
     public void testGetAllVessels(){
@@ -24,5 +31,11 @@ public class TestGetAllVessels {
         GetAllVessels getAllVessels = new GetAllVessels();
 
         assertEquals(allvessels,getAllVessels.allvessels());
+    }
+
+    @Test
+    public void testGetAllVesselsWhenEmpty(){
+        GetAllVessels getAllVessels = new GetAllVessels();
+        assertTrue(getAllVessels.allvessels().isEmpty());
     }
 }
